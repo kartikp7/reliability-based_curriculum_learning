@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social sharing -->
+  <meta name="description" content="Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning"/>
+  <meta property="og:description" content="Source-free domain adaptation framework that uses frozen multimodal LLMs as zero-shot teachers"/>
+  <!-- This should be the final URL of your project page on GitHub Pages -->
+  <meta property="og:url" content="https://kartikp7.github.io/rcl_sfda"/>
+  <!-- Make sure this image exists -->
+  <meta property="og:image" content="static/images/perceptanon_motivation.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <!-- Twitter -->
+  <meta name="twitter:title" content="RCL">
+  <meta name="twitter:description" content="Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning">
+  <meta name="twitter:image" content="static/images/perceptanon_motivation.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Keywords -->
+  <meta name="keywords" content="SFDA, Domain Adaptation, MLLM, Curriculum Learning, RCL">
+
+  <title>Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning</title>
+  <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico"> -->
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Can be removed if you don't embed PDFs with the Adobe SDK -->
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning
+          </h1>
+          <div class="is-size-5 publication-authors">
+            <!-- Paper authors -->
+             <span class="author-block">
+              <a href="https://www.linkedin.com/in/dongjie-chen-94b21a165" target="_blank">Dongjie Chen</a><sup>1</sup><sup>*</sup>,</span>
+            <span class="author-block">
+              <a href="https://kartikp7.github.io/" target="_blank">Kartik Patwari</a><sup>1</sup><sup>*</sup>,</span>
+            <span class="author-block">
+              <a href="https://zjujefflai.github.io/" target="_blank">Zhengfeng Lai</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/xiaoguang-zhu-4b21bb26b/" target="_blank">Xiaoguang Zhu</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/view/dr-cheung" target="_blank">Sen-ching Cheung</a><sup>2</sup></span>
+            <span class="author-block">
+              <a href="https://www.ece.ucdavis.edu/~chuah/rubinet/people/chuah/bio.html" target="_blank">Chen-Nee Chuah</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <sup>1</sup>UC Davis
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <sup>2</sup>University of Kentucky
+              <br>
+              WACV 2026
+            </span>
+            <span class="eql-cntrb">
+              <small>
+                <br>
+                <sup>*</sup>Equal Contribution
+              </small>
+            </span>
+          </div>
+
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PMLR Paper link -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2405.18376" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- Github link -->
+              <span class="link-block">
+                <a href="https://github.com/Dong-Jie-Chen/RCL" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+              <!-- If you want, you can add an arXiV button here: -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2405.18376" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiV</span>
+                </a>
+              </span>
+             
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser image and text -->
+<!-- <section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/perceptanon_motivation.png" alt="Motivation Image"
+           style="width:65%; display:block; margin:0 auto;">
+      <h2 class="subtitle has-text-centered">
+        General Data Protection Regulation (GDPR):
+        <strong><em>"the use of additional information can lead to identification of individuals".</em></strong>
+        <br><br>
+        Pseudonymization focuses on <strong>anonymizing local regions</strong> that can leave
+        <strong>privacy-compromising cues</strong> in the image.
+        <br><br>
+        <strong>PerceptAnon focuses on identifying and quantifying privacy-compromising cues</strong>
+        in face/full body pseudonymized images.
+      </h2>
+    </div>
+  </div>
+</section> -->
+<!-- hack to pull the below up vertically -->
+    <span style="display:block; margin-top:-1.75em;"/>
+
+      <!-- Method Overview -->
+    <section class="section" id="method-overview">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column" style="border-radius: 10px; background-color: rgb(245,245,245)">
+                    <h2 class="title is-3">
+                        <span class="method-name">Reliability-based Curriculum Learning (RCL)</span>
+                    </h2>
+                    <p style="padding: 10px;" />
+                    <div id="method-overview-wrapper">
+                        <img src="./static/images/RCL.png" alt="Reliability-Based Curriculum Learning."
+                            class="method-overview-full-img  method-overview" draggable="false" />
+                    </div>
+                            <p style="padding: 10px;" />
+                        <div class="method-overview-text has-text-justified">
+                            <p>
+                                Our proposed <strong>RCL</strong> framework uses multiple frozen <strong>multimodal large language models</strong> as zero-shot teachers to guide <strong>source-free domain adaptation</strong>. RCL estimates the reliability of pseudo-labels by measuring inter-teacher agreement and progressively trains the target model through a three staged curriculum, from highly reliable samples to least reliable ones. This cooperative learning strategy allows robust knowledge distillation without access to source data, achieving <strong>state-of-the-art (SOTA)</strong> performance across standard SFDA benchmarks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- End teaser image and text -->
+
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Existing SFDA methods struggle to fully use pre-trained knowledge and often rely on a single model’s predictions or handcrafted prompts, limiting robustness under domain shift. Multimodal Large Language Models (MLLMs) offer a promising alternative: they encode rich visual-semantic knowledge and generalize well without task-specific tuning. However, their use in SFDA is hindered by instructionfollowing failures, inconsistent outputs, and high inference costs. We propose Reliability-based Curriculum Learning (RCL), a novel framework that distills robust supervision from multiple frozen MLLMs into a compact target model. RCL organizes adaptation as a three-stage curriculum that progressively incorporates pseudo-labels based on intermodel agreement and model confidence, enabling stable and noise-aware training. Our approach achieves stateof-the-art performance on standard SFDA datasets, OfficeHome, DomainNet-126, and VisDA-C, outperforming zeroshot MLLMs, their ensembles, all without accessing source data or tuning foundation models.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<section class="section">
+        <div class="container is-max-desktop">
+            <!-- Key Features. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-three-quarters">
+                    <h2 class="title is-3">Key Features</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            1. We propose the first SFDA framework that distills knowledge from multiple frozen MLLMs.
+                            <br><br>
+                            2. We introduce STS, a simple semantic matching method to convert open-ended MLLM outputs into class predictions.
+                            <br><br>
+                            3. We design RCL, a three-stage curriculum (RKT, SMKE, MMR) that incorporates pseudo-labels based on MLLM agreement and model confidence.
+                            <br><br>
+                            4. We achieve state-of-the-art results on Office-Home, DomainNet-126, and VisDA-C, outperforming CLIP-based and zero-shot MLLM baselines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Key Features -->
+    </section>
+
+
+<!-- ===================================================== -->
+<!-- Main SFDA Benchmarks -->
+<!-- ===================================================== -->
+<section class="section" id="main-results">
+  <div class="columns is-centered">
+    <div class="column is-three-quarters">
+
+      <h2 class="title is-3 has-text-centered">Main SFDA Benchmarks</h2>
+
+      <div class="content has-text-justified">
+        <p>
+          RCL achieves <strong>state-of-the-art</strong> performance across standard SFDA benchmarks,
+          including Office-Home and DomainNet, and across all adaptation settings.
+        </p>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- Office-Home -->
+      <!-- ===================================================== -->
+      <h4 class="title is-5 has-text-centered" style="margin-top:1.25rem;">
+        Office-Home
+      </h4>
+
+      <div class="table-container is-max-desktop">
+        <div class="table-scroll">
+
+          <table>
+            <caption>
+              Accuracy (%) on <strong>Office-Home</strong> dataset. SF: source-free.
+              CP: uses CLIP prompting. ViT: ViT backbone. * indicates zero-shot.
+            </caption>
+
+            <tr>
+              <th>Method</th>
+              <th>SF</th>
+              <th>CP</th>
+              <th>ViT</th>
+              <th>A→C</th>
+              <th>A→P</th>
+              <th>A→R</th>
+              <th>C→A</th>
+              <th>C→P</th>
+              <th>C→R</th>
+              <th>P→A</th>
+              <th>P→C</th>
+              <th>P→R</th>
+              <th>R→A</th>
+              <th>R→C</th>
+              <th>R→P</th>
+              <th>Avg.</th>
+            </tr>
+
+            <tr>
+              <td>Source</td>
+              <td>-</td><td>✘</td><td>✘</td>
+              <td>44.7</td><td>64.2</td><td>69.4</td>
+              <td>48.3</td><td>57.9</td><td>60.3</td>
+              <td>49.5</td><td>40.3</td><td>67.2</td>
+              <td>59.7</td><td>45.6</td><td>73.0</td>
+              <td>56.7</td>
+            </tr>
+
+            <tr>
+              <td>PADCLIP-RN</td>
+              <td>✘</td><td>✔</td><td>✘</td>
+              <td>57.5</td><td>84.0</td><td>83.8</td>
+              <td>77.8</td><td>85.5</td><td>84.7</td>
+              <td>76.3</td><td>59.2</td><td>85.4</td>
+              <td>78.1</td><td>60.2</td><td>86.7</td>
+              <td>76.6</td>
+            </tr>
+
+            <tr>
+              <td>ADCLIP-RN</td>
+              <td>✘</td><td>✔</td><td>✘</td>
+              <td>55.4</td><td>85.2</td><td>85.6</td>
+              <td>76.1</td><td>85.8</td><td>86.2</td>
+              <td>76.7</td><td>56.1</td><td>85.4</td>
+              <td>76.8</td><td>56.1</td><td>85.5</td>
+              <td>75.9</td>
+            </tr>
+
+            <tr>
+              <td>ELR</td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td>58.4</td><td>78.7</td><td>81.5</td>
+              <td>69.2</td><td>79.5</td><td>79.3</td>
+              <td>66.3</td><td>58.0</td><td>82.6</td>
+              <td>73.4</td><td>59.8</td><td>85.1</td>
+              <td>72.6</td>
+            </tr>
+
+            <tr>
+              <td>PLUE</td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td>49.1</td><td>73.5</td><td>78.2</td>
+              <td>62.9</td><td>73.5</td><td>74.5</td>
+              <td>62.2</td><td>48.3</td><td>78.6</td>
+              <td>68.6</td><td>51.8</td><td>81.5</td>
+              <td>66.9</td>
+            </tr>
+
+            <tr>
+              <td>C-SFDA</td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td>60.3</td><td>80.2</td><td>82.9</td>
+              <td>69.3</td><td>80.1</td><td>78.8</td>
+              <td>67.3</td><td>58.1</td><td>83.4</td>
+              <td>73.6</td><td>61.3</td><td>86.3</td>
+              <td>73.5</td>
+            </tr>
+
+            <tr>
+              <td>PSAT-GDA</td>
+              <td>✔</td><td>✘</td><td>✔</td>
+              <td>73.1</td><td>88.1</td><td>89.2</td>
+              <td>82.1</td><td>88.8</td><td>88.9</td>
+              <td>83.0</td><td>72.0</td><td>89.6</td>
+              <td>83.3</td><td>73.7</td><td>91.3</td>
+              <td>83.6</td>
+            </tr>
+
+            <tr>
+              <td>DIFO-C-RN</td>
+              <td>✔</td><td>✔</td><td>✘</td>
+              <td>62.6</td><td>87.5</td><td>87.1</td>
+              <td>79.5</td><td>87.9</td><td>87.4</td>
+              <td>78.3</td><td>63.4</td><td>88.1</td>
+              <td>80.0</td><td>63.3</td><td>87.7</td>
+              <td>79.4</td>
+            </tr>
+
+            <tr>
+              <td>DIFO-C-B32</td>
+              <td>✔</td><td>✔</td><td>✔</td>
+              <td>70.6</td><td>90.6</td><td>88.8</td>
+              <td>82.5</td><td>90.6</td><td>88.8</td>
+              <td>80.9</td><td>70.1</td><td>88.9</td>
+              <td>83.4</td><td>70.5</td><td>91.2</td>
+              <td>83.1</td>
+            </tr>
+
+            <tr>
+              <td>CLIP-RN*</td>
+              <td>-</td><td>✔</td><td>✘</td>
+              <td>51.7</td><td>85.0</td><td>83.7</td>
+              <td>69.3</td><td>85.0</td><td>83.7</td>
+              <td>69.3</td><td>51.7</td><td>83.7</td>
+              <td>69.3</td><td>51.7</td><td>85.0</td>
+              <td>72.4</td>
+            </tr>
+
+            <tr>
+              <td>LLaVA-34B (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>78.3</td><td>93.7</td><td>89.5</td>
+              <td>87.0</td><td>93.7</td><td>89.5</td>
+              <td>87.0</td><td>78.3</td><td>89.5</td>
+              <td>87.0</td><td>78.3</td><td>93.7</td>
+              <td>87.2</td>
+            </tr>
+
+            <tr>
+              <td>InstBLIP-XXL (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>82.0</td><td>91.6</td><td>88.8</td>
+              <td>82.2</td><td>91.6</td><td>88.8</td>
+              <td>82.2</td><td>82.0</td><td>88.8</td>
+              <td>82.2</td><td>82.0</td><td>91.6</td>
+              <td>86.2</td>
+            </tr>
+
+            <tr>
+              <td>ShrGPT4V-13B (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>66.7</td><td>85.8</td><td>84.8</td>
+              <td>83.2</td><td>85.8</td><td>84.8</td>
+              <td>83.2</td><td>66.7</td><td>84.8</td>
+              <td>83.2</td><td>66.7</td><td>85.8</td>
+              <td>80.1</td>
+            </tr>
+
+            <tr style="background-color:#e6e6e6">
+              <td><b>RCL (Ours)</b></td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td><u>82.5</u></td><td><u>95.3</u></td><td><b>93.3</b></td>
+              <td><u>89.1</u></td><td><b>95.3</b></td><td><b>92.7</b></td>
+              <td><b>89.3</b></td><td><b>82.4</b></td><td><u>92.8</u></td>
+              <td><u>89.4</u></td><td><u>82.1</u></td><td><u>95.4</u></td>
+              <td><u>90.0</u></td>
+            </tr>
+
+            <tr style="background-color:#e6e6e6">
+              <td><b>RCL-ViT (Ours)</b></td>
+              <td>✔</td><td>✘</td><td>✔</td>
+              <td><b>83.1</b></td><td><b>95.7</b></td><td><u>93.1</u></td>
+              <td><b>89.2</b></td><td><b>95.3</b></td><td><u>92.6</u></td>
+              <td><u>89.2</u></td><td><u>82.3</u></td><td><b>92.9</b></td>
+              <td><b>90.0</b></td><td><b>83.2</b></td><td><b>95.5</b></td>
+              <td><b>90.2</b></td>
+            </tr>
+
+          </table>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- ===================================================== -->
+      <!-- DomainNet -->
+      <!-- ===================================================== -->
+      <h4 class="title is-5 has-text-centered" style="margin-top:1.25rem;">
+        DomainNet
+      </h4>
+
+      <div class="table-container is-max-desktop">
+        <div class="table-scroll">
+
+          <table>
+            <caption>
+              Accuracy (%) on <strong>DomainNet</strong>. 
+              SF: source-free. CP: uses CLIP prompting.
+              ViT: ViT backbone. * indicates zero-shot performance.
+            </caption>
+
+            <tr>
+              <th>Method</th>
+              <th>SF</th>
+              <th>CP</th>
+              <th>ViT</th>
+              <th>C→P</th>
+              <th>C→R</th>
+              <th>C→S</th>
+              <th>P→C</th>
+              <th>P→R</th>
+              <th>P→S</th>
+              <th>R→C</th>
+              <th>R→P</th>
+              <th>R→S</th>
+              <th>S→C</th>
+              <th>S→P</th>
+              <th>S→R</th>
+              <th>Avg.</th>
+            </tr>
+
+            <tr>
+              <td>Source</td>
+              <td>-</td><td>✘</td><td>✘</td>
+              <td>42.6</td><td>53.7</td><td>51.9</td>
+              <td>52.9</td><td>66.7</td><td>51.6</td>
+              <td>49.1</td><td>56.8</td><td>43.9</td>
+              <td>60.9</td><td>48.6</td><td>53.2</td>
+              <td>52.7</td>
+            </tr>
+
+            <tr>
+              <td>DAPL-RN</td>
+              <td>✘</td><td>✔</td><td>✘</td>
+              <td>72.4</td><td>87.6</td><td>65.9</td>
+              <td>72.7</td><td>87.6</td><td>65.6</td>
+              <td>73.2</td><td>72.4</td><td>66.2</td>
+              <td>73.8</td><td>72.9</td><td>87.8</td>
+              <td>74.8</td>
+            </tr>
+
+            <tr>
+              <td>ADCLIP-RN</td>
+              <td>✘</td><td>✔</td><td>✘</td>
+              <td>71.7</td><td>88.1</td><td>66.0</td>
+              <td>73.2</td><td>86.9</td><td>65.2</td>
+              <td>73.6</td><td>73.0</td><td>68.4</td>
+              <td>72.3</td><td>74.2</td><td>89.3</td>
+              <td>75.2</td>
+            </tr>
+
+            <tr>
+              <td>PLUE</td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td>59.8</td><td>74.0</td><td>56.0</td>
+              <td>61.6</td><td>78.5</td><td>57.9</td>
+              <td>61.6</td><td>65.9</td><td>53.8</td>
+              <td>67.5</td><td>64.3</td><td>76.0</td>
+              <td>64.7</td>
+            </tr>
+
+            <tr>
+              <td>TPDS</td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td>62.9</td><td>77.1</td><td>59.8</td>
+              <td>65.6</td><td>79.0</td><td>61.5</td>
+              <td>66.4</td><td>67.0</td><td>58.2</td>
+              <td>68.6</td><td>64.3</td><td>75.3</td>
+              <td>67.1</td>
+            </tr>
+
+            <tr>
+              <td>DIFO-C-RN</td>
+              <td>✔</td><td>✔</td><td>✘</td>
+              <td>73.8</td><td>89.0</td><td>69.4</td>
+              <td>74.0</td><td>88.7</td><td>70.1</td>
+              <td>74.8</td><td>74.6</td><td>69.6</td>
+              <td>74.7</td><td>74.3</td><td>88.0</td>
+              <td>76.7</td>
+            </tr>
+
+            <tr>
+              <td>DIFO-C-B32</td>
+              <td>✔</td><td>✔</td><td>✔</td>
+              <td>76.6</td><td>87.2</td><td>74.9</td>
+              <td>80.0</td><td>87.4</td><td>75.6</td>
+              <td>80.8</td><td>77.3</td><td>75.5</td>
+              <td>80.5</td><td>76.7</td><td>87.3</td>
+              <td>80.0</td>
+            </tr>
+
+            <tr>
+              <td>LLaVA-34B (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>84.4</td><td>91.0</td><td>83.7</td>
+              <td>85.5</td><td>91.0</td><td>83.7</td>
+              <td>85.5</td><td>84.4</td><td>83.7</td>
+              <td>85.5</td><td>84.4</td><td>91.0</td>
+              <td>86.1</td>
+            </tr>
+
+            <tr>
+              <td>InstBLIP-XXL (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>82.5</td><td>89.0</td><td>83.0</td>
+              <td>86.7</td><td>89.0</td><td>83.0</td>
+              <td>86.7</td><td>82.5</td><td>83.0</td>
+              <td>86.7</td><td>82.5</td><td>89.0</td>
+              <td>85.3</td>
+            </tr>
+
+            <tr>
+              <td>ShrGPT4V-13B (w/ STS)*</td>
+              <td>-</td><td>✔</td><td>✔</td>
+              <td>79.7</td><td>87.9</td><td>79.2</td>
+              <td>79.9</td><td>87.9</td><td>79.2</td>
+              <td>79.9</td><td>79.7</td><td>79.2</td>
+              <td>79.9</td><td>79.7</td><td>87.9</td>
+              <td>81.7</td>
+            </tr>
+
+            <tr style="background-color:#e6e6e6">
+              <td><b>RCL (Ours)</b></td>
+              <td>✔</td><td>✘</td><td>✘</td>
+              <td><u>87.6</u></td><td><u>92.8</u></td><td><u>87.9</u></td>
+              <td><u>89.2</u></td><td><u>92.7</u></td><td><u>87.8</u></td>
+              <td><u>89.6</u></td><td><u>87.7</u></td><td><u>87.6</u></td>
+              <td><u>89.4</u></td><td><u>87.5</u></td><td><u>92.7</u></td>
+              <td><u>89.4</u></td>
+            </tr>
+
+            <tr style="background-color:#e6e6e6">
+              <td><b>RCL-ViT (Ours)</b></td>
+              <td>✔</td><td>✘</td><td>✔</td>
+              <td><b>88.1</b></td><td><b>93.3</b></td><td><b>88.0</b></td>
+              <td><b>89.7</b></td><td><b>93.3</b></td><td><b>88.0</b></td>
+              <td><b>89.7</b></td><td><b>88.0</b></td><td><b>87.8</b></td>
+              <td><b>89.7</b></td><td><b>88.1</b></td><td><b>93.3</b></td>
+              <td><b>89.7</b></td>
+            </tr>
+
+          </table>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- End Main SFDA Benchmarks -->
+
+
+
+
+
+
+
+<!-- Ablation Studies -->
+<section class="section" id="ablations">
+  <div class="columns is-centered">
+    <div class="column is-three-quarters">
+
+      <h2 class="title is-3 has-text-centered">Ablation Studies</h2>
+
+      <div class="content has-text-justified">
+        <p>
+          We present select key ablation studies to analyze the contribution of individual RCL components
+          and the robustness under different settings. See paper for all ablation experiments.
+        </p>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- ROW 1 : TABLES -->
+      <!-- ===================================================== -->
+      <div class="columns is-variable is-4">
+
+        <!-- ================= Component Ablation ================= -->
+        <div class="column is-6 ablation-center">
+
+          <h4 class="title is-5 has-text-centered">
+            RCL Component Ablation
+          </h4>
+
+          <div class="table-container">
+            <table class="ablation-table">
+              <tr>
+                <th>RKT</th>
+                <th>SMKE</th>
+                <th>MMR</th>
+                <th>→A</th>
+                <th>→C</th>
+                <th>→P</th>
+                <th>→R</th>
+                <th>Avg.</th>
+              </tr>
+
+              <tr>
+                <td>✔</td><td>✘</td><td>✘</td>
+                <td>82.8</td><td>73.3</td><td>89.3</td><td>88.1</td><td>83.3</td>
+              </tr>
+
+              <tr>
+                <td>✔</td><td>✘</td><td>✔</td>
+                <td>87.7</td><td>80.2</td><td>93.3</td><td>92.0</td><td>88.3</td>
+              </tr>
+
+              <tr>
+                <td>✔</td><td>✔</td><td>✘</td>
+                <td>88.5</td><td>80.9</td><td>95.1</td><td>92.5</td><td>89.3</td>
+              </tr>
+
+              <tr style="background-color:#e6e6e6">
+                <td>✔</td><td>✔</td><td>✔</td>
+                <td><b>89.3</b></td>
+                <td><b>82.3</b></td>
+                <td><b>95.3</b></td>
+                <td><b>92.9</b></td>
+                <td><b>90.0</b></td>
+              </tr>
+            </table>
+          </div>
+
+          <p class="has-text-centered" style="margin-top:0.75rem;">
+            <i>Takeaway:</i> Each module contributes complementary progressive improvements,
+            and combining all three components yields the strongest performance.
+          </p>
+
+        </div>
+
+
+        <!-- ================= Need for MLLMs ================= -->
+        <div class="column is-6 ablation-center">
+
+          <h4 class="title is-5 has-text-centered">
+            RCL Without MLLMs
+          </h4>
+
+          <div class="table-container">
+            <table class="ablation-table">
+              <tr>
+                <th>Method</th>
+                <th>→C</th>
+                <th>→P</th>
+                <th>→R</th>
+                <th>→A</th>
+                <th>Avg.</th>
+              </tr>
+
+              <tr>
+                <td>TPDS (A)</td>
+                <td>59.1</td>
+                <td>81.7</td>
+                <td>81.7</td>
+                <td>71.6</td>
+                <td>73.5</td>
+              </tr>
+
+              <tr>
+                <td>LCFD-C-B32 (B)</td>
+                <td>72.2</td>
+                <td>90.2</td>
+                <td>89.7</td>
+                <td>81.0</td>
+                <td>83.3</td>
+              </tr>
+
+              <tr>
+                <td>DIFO-C-B32 (C)</td>
+                <td>70.4</td>
+                <td><b>90.8</b></td>
+                <td>88.8</td>
+                <td><b>82.3</b></td>
+                <td>83.1</td>
+              </tr>
+
+              <tr style="background-color:#e6e6e6">
+                <td><b>RCL (A,B,C)</b></td>
+                <td><b>71.9</b></td>
+                <td>90.7</td>
+                <td><b>89.2</b></td>
+                <td>81.7</td>
+                <td><b>83.4</b></td>
+              </tr>
+            </table>
+          </div>
+
+          <p class="has-text-centered" style="margin-top:0.75rem;">
+            <i>Takeaway:</i> Combining non-MLLM teachers yields comparitive but limited gains.
+          </p>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- ===================================================== -->
+      <!-- ROW 2 : FIGURES -->
+      <!-- ===================================================== -->
+      <div class="columns is-variable is-4">
+
+        <!-- ================= Teacher Configuration ================= -->
+        <div class="column is-6 ablation-center">
+
+          <h4 class="title is-5 has-text-centered">
+            Effect of MLLM Teacher Configuration
+          </h4>
+
+          <img src="static/images/mllm_settings.jpg"
+               style="max-width:100%; display:block; margin:0 auto;">
+
+          <p class="has-text-centered" style="margin-top:0.75rem;">
+            <i>Takeaway:</i> RCL consistently outperforms individual MLLMs and their ensembles, demonstrating robustness across teacher choices and maintaining strong performance even with weaker teachers.
+          </p>
+
+        </div>
+
+        <!-- ================= Number of Teachers ================= -->
+        <div class="column is-6 ablation-center">
+
+          <h4 class="title is-5 has-text-centered">
+            Impact of Number of MLLM Teachers
+          </h4>
+
+          <img src="static/images/mllm_number.jpg"
+               style="max-width:100%; display:block; margin:0 auto;">
+
+          <p class="has-text-centered" style="margin-top:0.75rem;">
+            <i>Takeaway:</i> Multiple teachers improve supervision diversity over a single teacher, with performance saturating beyond three teachers.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- End Ablation Studies -->
+
+
+
+
+
+
+
+
+
+
+<!--BibTex citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{chen2024empowering,
+  title={Empowering Source-Free Domain Adaptation via MLLM-Guided Reliability-Based Curriculum Learning},
+  author={Chen, Dongjie and Patwari, Kartik and Lai, Zhengfeng and Zhu, Xiaoguang and Cheung, Sen-ching and Chuah, Chen-Nee},
+  journal={arXiv preprint arXiv:2405.18376},
+  year={2024}
+}</code></pre>
+  </div>
+</section>
+<!--End BibTex citation -->
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the
+            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">
+              Academic Project Page Template
+            </a>
+            which was adopted from the
+            <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the layout of this website; we just ask that you link back to this page in the footer.
+            <br>
+            This website is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+              Creative Commons Attribution-ShareAlike 4.0 International License
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+<!-- End of Statcounter Code -->
+
+</body>
+</html>
